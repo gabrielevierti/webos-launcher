@@ -1,0 +1,23 @@
+{
+  "name": "webos-launcher",
+  "license": "0BSD",
+  "private": true,
+  "version": "3.1.0",
+  "type": "module",
+  "scripts": {
+    "config": "node -e \"const f=require('fs');f.existsSync('public/config.js')||f.copyFileSync('config.example.js','public/config.js')\"",
+    "dev": "npm run config && vite --open /prova.html",
+    "build": "npm run config && tsc --noEmit -p . && vite build",
+    "build:prova": "vite build --config vite.prova.config.ts"
+  },
+  "dependencies": {
+    "@fontsource/dela-gothic-one": "^5.3.1",
+    "@fontsource/jost": "^5.3.1",
+    "preact": "^10.29.8"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

@@ -1,0 +1,21 @@
+body{margin:0;background:#dd3b20;color:#fff1da;font:400 17px/1.45 Jost,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:1500px;margin:auto;padding:12px 12px 28px}
+.tv{box-sizing:border-box;background:#0c0a09;padding:7px;border-radius:8px;max-width:calc((100vh - 270px)*1.78);min-width:min(100%,560px);margin:auto}
+.schermo{position:relative;width:100%;padding-top:56.25%;overflow:hidden;touch-action:manipulation}
+.schermo>div{position:absolute;left:0;top:0}
+.sotto{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:1160px;margin:18px auto 0}
+.sotto h1{margin:0 0 10px;font:400 40px/1.1 Dela}
+.sotto p{margin:10px 0 16px;max-width:34em}
+.scelte{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.sotto button{font:500 17px Jost,sans-serif;min-height:44px;padding:0 15px;border:0;border-radius:0;background:#a92a13;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.sotto button[aria-pressed=true]{background:#fff1da;color:#1b1a1d}
+.cieli button{font-size:16px;padding:0 12px}
+.sotto button:focus-visible{outline:3px solid #fff}
+.telecomando{display:grid;grid-template:"a u b" 66px "l o r" 66px "c d e" 66px/66px 66px 66px;justify-content:center;gap:5px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.telecomando button{padding:0;border-radius:0;display:grid;place-items:center}
+.telecomando button:active{background:#fff1da;color:#1b1a1d}
+.ind{grid-area:c}
+.telecomando .su{grid-area:u}.telecomando .sx{grid-area:l}.telecomando .sx svg{transform:rotate(-90deg)}.telecomando .dx{grid-area:r}.telecomando .dx svg{transform:rotate(90deg)}.giu{grid-area:d}.telecomando .giu svg{transform:rotate(180deg)}
+.sotto .ok{grid-area:o;border-radius:50%;background:#1b1a1d}
+.sotto small{font-size:15px;color:#ffe0cb}
+@media(min-width:760px){.sotto{grid-template-columns:minmax(0,1fr) auto;column-gap:40px}.sotto p{min-height:0}.sotto small{grid-column:1/-1}}

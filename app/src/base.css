@@ -1,0 +1,26 @@
+@font-face{font-family:Jost;font-weight:400;src:url(@fontsource/jost/files/jost-latin-400-normal.woff2)}
+@font-face{font-family:Jost;font-weight:500;src:url(@fontsource/jost/files/jost-latin-500-normal.woff2)}
+@font-face{font-family:Dela;src:url(@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2)}
+
+.palco{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;background:#000;color:#fff1da;font:400 28px/1.3 Jost,sans-serif;user-select:none;-webkit-user-select:none}
+.palco *{box-sizing:border-box;margin:0}
+.palco button{font:inherit;color:inherit;background:none;border:0}
+.scena,.scena>div{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden}
+.scena{transition:opacity .35s}.scena.via{opacity:0;transition-duration:1.4s}
+.taglia{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.velo{position:absolute;left:0;top:0;width:1920px;height:1080px;background:rgba(12,10,14,.72);animation:compare .2s}
+.pannello{position:absolute;left:590px;top:250px;width:740px;padding:48px 52px 52px;background:#fff1da;color:#1b1a1d;animation:sale .28s cubic-bezier(.2,.8,.2,1)}
+.pannello h2{font:400 44px/1.15 Dela;margin-bottom:26px}
+.pannello p{font-size:30px}
+.pannello button{display:block;width:100%;text-align:left;padding:13px 24px;font-size:35px}
+.pannello .su{background:#dd3b20;color:#fff1da}
+.pannello .palette{margin-top:28px}
+.avviso{position:absolute;left:96px;bottom:48px;background:#fff1da;color:#1b1a1d;padding:20px 36px;font-size:32px;animation:sale .28s cubic-bezier(.2,.8,.2,1)}
+.avviso.via{opacity:0;transform:translateY(30px);transition:opacity .22s,transform .26s}
+@keyframes sale{from{opacity:0;transform:translateY(50px)}}
+@keyframes compare{from{opacity:0}}
+
+.riposo{position:absolute;left:0;top:0;opacity:0;visibility:hidden;color:#6d665c;transition:opacity 1.2s}
+.riposo.su{opacity:1;visibility:visible}
+.riposo span{display:block;margin-top:18px;font-size:32px}

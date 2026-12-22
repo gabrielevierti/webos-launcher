@@ -1,0 +1,153 @@
+/* Il movimento: tre velocità e due curve, usate ovunque.
+   --svelto  risposta a un tasto     --passo  qualcosa cambia posto     --scena  cambia il manifesto */
+.home{--svelto:.18s;--passo:.28s;--scena:.52s;--posa:cubic-bezier(.22,.8,.25,1);--molla:cubic-bezier(.22,1.25,.4,1);--nero:#151416;--crema:#fff1da;background:var(--nero);color:var(--crema)}
+.home h1,.home h2,.home h3,.home h4,.home b{font-weight:400}
+
+/* il manifesto */
+.manifesto,.foglio,.cielo,.precipita{position:absolute;left:0;top:0;width:1920px;height:556px;overflow:hidden}
+.telo{position:absolute;left:0;top:0;width:1920px;height:556px;overflow:hidden;will-change:transform}
+.telo.dx{animation:tenda-dx var(--scena) cubic-bezier(.2,.75,.15,1)}.telo.dx .foglio{animation:tenda-sx var(--scena) cubic-bezier(.2,.75,.15,1)}
+.telo.sx{animation:tenda-sx var(--scena) cubic-bezier(.2,.75,.15,1)}.telo.sx .foglio{animation:tenda-dx var(--scena) cubic-bezier(.2,.75,.15,1)}
+@keyframes tenda-dx{from{transform:translateX(1920px)}}
+@keyframes tenda-sx{from{transform:translateX(-1920px)}}
+.anello,.foto{position:absolute;border-radius:50%}
+.anello.uno{left:930px;top:-26px;width:1280px;height:1280px}
+.anello.due{left:1010px;top:22px;width:1240px;height:1240px}
+.foto{left:1080px;top:56px;width:1200px;height:1200px;overflow:hidden}
+.foto div{position:absolute;left:-250px;top:-56px;width:1100px;height:620px;background:#222 center/cover;transform-origin:70% 50%}
+.dx .anello.uno,.sx .anello.uno{animation:cresci .7s cubic-bezier(.2,.8,.2,1)}
+.dx .anello.due,.sx .anello.due{animation:cresci .78s .05s cubic-bezier(.2,.8,.2,1) backwards}
+.dx .foto,.sx .foto{animation:cresci .86s .1s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes cresci{from{transform:translate(260px,160px) scale(.72)}}
+.dx .forme,.sx .forme{animation:gira .8s cubic-bezier(.2,.8,.2,1);transform-origin:1470px 290px}
+@keyframes gira{from{transform:rotate(-24deg) scale(.8)}}
+.simbolo{position:absolute;left:1375px;top:195px;width:190px;height:190px}
+.dx .simbolo,.sx .simbolo{animation:timbro .42s .16s cubic-bezier(.2,1.3,.4,1) backwards}
+@keyframes timbro{from{transform:scale(1.7);opacity:0}}
+.home .icona{display:block;margin:0 auto}.icona.vera{object-fit:contain;border-radius:18%}
+
+.foglio{transition:background .9s}
+.notte{--nero:#050409;--crema:#f3e4cb}
+.notte .foto div,.notte .img{filter:brightness(.78)}
+
+/* il tempo che fa */
+.forme *,.anello,.simbolo{transition:fill .9s,background .9s,color .9s}
+.precipita{animation:sciogli 1.1s ease-out}
+.nube{animation:vento 70s ease-in-out infinite alternate}.nube.b{animation-duration:95s;animation-direction:alternate-reverse}
+@keyframes vento{from{transform:translateX(-70px)}to{transform:translateX(90px)}}
+.precipita{pointer-events:none}
+.precipita div{position:absolute;will-change:transform}
+.precipita .velo-g{left:0;top:0;width:1920px;height:556px;background:rgba(38,48,70,.24)}
+.obliqua{left:-20px;top:0;width:2000px;height:556px;transform:skewX(-13deg)}.obliqua.forte{transform:skewX(-20deg)}
+.precipita .obliqua,.precipita .soffio{will-change:auto}
+.cade{left:-120px;width:2160px;background-repeat:repeat-y;animation:cade 1s linear infinite}
+@keyframes cade{to{transform:translateY(var(--h))}}
+.soffio{left:0;top:0;width:1920px;height:556px;opacity:.62;animation:soffio 9s ease-in-out infinite alternate}
+.soffio.b{animation-duration:7s;animation-direction:alternate-reverse}.soffio.c{animation-duration:12s;opacity:.45}
+@keyframes soffio{from{transform:translateX(-46px)}to{transform:translateX(52px)}}
+.leggio{left:0;top:0;width:930px;height:556px;background:linear-gradient(90deg,var(--carta) 84%,rgba(0,0,0,0));opacity:.7}
+.coltre{position:absolute;left:0;bottom:0}
+.banco{left:-200px;height:64px;width:2320px;border-radius:32px;background:#fff;animation:banco 26s ease-in-out infinite alternate}
+@keyframes banco{from{transform:translateX(-150px)}to{transform:translateX(170px)}}
+.lampo{left:0;top:0;width:1920px;height:556px;overflow:hidden;background:rgba(255,255,255,.07);animation:lampo 1.3s linear}
+.lampo.doppio{animation:lampo-doppio 1.7s linear}
+.lampo div{position:absolute;width:1100px;height:680px}
+@keyframes lampo{0%{opacity:0}7%{opacity:.9}18%{opacity:.62}45%{opacity:.24}100%{opacity:0}}
+@keyframes lampo-doppio{0%{opacity:0}6%{opacity:.6}17%{opacity:.22}27%{opacity:1}42%{opacity:.55}65%{opacity:.18}100%{opacity:0}}
+.via .precipita *,.via .cielo *{animation-play-state:paused!important}
+
+/* testi in alto */
+.testa,.dettagli{color:var(--ink);transition:color .25s}
+.testa{position:absolute;left:96px;top:44px;width:1500px}
+.testa div b{display:block;font:400 32px/1.2 Dela}
+.testa div span{font-size:27px}
+.testa p{position:absolute;left:500px;top:4px;width:385px;font-size:27px}
+.testa p b{display:block;font:400 22px/1.5 Dela}
+.palette{position:relative}.palette canvas{position:absolute;left:0;bottom:0}
+.orologio{position:absolute!important;right:92px;top:44px;filter:drop-shadow(0 6px 0 rgba(0,0,0,.22))}
+.eroe{position:absolute;left:96px;top:136px;width:900px;height:226px;display:flex;align-items:flex-end}
+.dettagli{position:absolute;left:0;top:244px;width:810px;animation:arriva .36s .1s ease-out backwards}
+@keyframes sciogli{from{opacity:0}}
+@keyframes arriva{from{opacity:0;transform:translateY(14px)}}
+.dettagli h3{display:flex;align-items:center;font-size:32px;line-height:42px;font-weight:500}
+.dettagli h3 span{min-width:0}
+.dettagli em{flex:none;font:400 21px/38px Dela;padding:0 16px;margin-right:18px;background:var(--ink);color:var(--carta)}
+.dettagli h4{font-size:26px;line-height:36px;margin-top:4px}
+.dettagli p{font-size:27px;line-height:36px;margin-top:4px;max-height:72px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* le righe */
+.riga{position:absolute;left:96px;width:1728px;opacity:.62;transition:opacity .22s}
+.notte .riga{opacity:.8}
+.home .riga.attiva{opacity:1}
+.riga.film{top:616px}.riga.app{top:926px}
+.riga h2{position:absolute;white-space:nowrap;font:400 24px/32px Dela}
+.riga.film h2{top:-48px}.riga.app h2{top:-46px}
+.nastro{position:absolute;left:0;top:0;transition:transform var(--passo) var(--posa);will-change:transform}
+.film-t{position:absolute;top:0;width:296px}
+.loc{position:relative;width:296px;height:166px;transition:transform var(--passo) var(--molla)}
+.img{position:absolute;left:0;top:0;width:296px;height:166px;background:#2a282c center/cover;padding:18px}
+.img b{font:400 30px/1.1 Dela}
+.loc i{position:absolute;left:0;right:0;bottom:0;height:10px;background:rgba(0,0,0,.6)}
+.loc u{display:block;height:10px;background:var(--crema);transform-origin:0 0}
+.film-t>b{display:block;margin-top:14px;font-size:27px;font-weight:500;line-height:32px;transition:transform .22s}
+.film-t>small{display:block;font-size:23px;line-height:28px;color:#c9bda9;transition:transform .22s}
+.film-t.su{z-index:2}
+.film-t.su .loc{transform:scale(1.045)}
+.film-t.su>b,.film-t.su>small{transform:translateY(9px)}
+.app-t{position:absolute;left:0;top:0;width:172px;height:122px;transition:transform var(--passo) var(--posa)}
+.app-t>div{position:relative;width:100%;height:100%;padding-top:15px;text-align:center;transition:transform var(--passo) var(--molla)}
+.app-t b{display:block;padding:0 8px;margin-top:8px;font-size:24px;font-weight:500;line-height:30px}
+.app-t div>u{position:absolute;right:12px;top:12px;width:12px;height:12px;border-radius:50%}
+.app-t.su{z-index:2}.app-t.su>div{transform:scale(1.07)}
+.app-t.spenta>div>*{opacity:.5}
+/* riquadri senza foto: canali e app recenti, stampati come il loro manifesto */
+.img.stampata{overflow:hidden;padding:0}
+.stampata s{position:absolute;left:104px;top:14px;width:300px;height:300px;border-radius:50%}
+.stampata s+s{left:132px;top:38px;width:260px;height:260px}
+.stampata em{position:absolute;left:18px;top:18px;min-width:96px;height:96px;padding:10px;font-style:normal;text-align:center}
+.stampata b{position:absolute;left:18px;top:16px;right:18px}
+.numero{display:block;font-family:Dela;text-align:center}
+.simbolo .numero{margin:0 -40px}
+
+/* all'accensione le righe salgono una dopo l'altra */
+.riga.film,.riga.app{animation:sali .7s var(--posa) backwards}.riga.app{animation-delay:.12s}
+@keyframes sali{from{opacity:0;transform:translateY(70px)}}
+.testa,.orologio{animation:sciogli .6s .1s ease-out backwards}
+.app-t>div,.home{transition:background-color .9s}
+.app-t>div{transition:background-color .9s,transform var(--passo) var(--molla),opacity var(--svelto)}
+.notte .img,.img,.foto div{transition:filter .9s}
+
+/* la cornice è una sola e scivola da una tessera all'altra */
+.cornice{position:absolute;left:0;top:0;z-index:3;pointer-events:none;transition:transform var(--passo) var(--posa),width var(--passo) var(--posa),height var(--passo) var(--posa),opacity var(--svelto);animation:sciogli .4s .7s backwards}
+.cornice .spinta{position:absolute;left:0;top:0;right:0;bottom:0;border:6px solid var(--crema);transition:transform var(--svelto)}
+.premuta .loc,.app-t.premuta>div{transform:scale(1)!important;transition-duration:.12s}
+.cornice.premuta .spinta{transform:scale(.955)}
+/* in fondo alla riga: un colpetto, per dire che non c'è altro */
+.urto-d0,.urto-d1{--u:14px}.urto-s0,.urto-s1{--u:-14px}
+.urto-d0,.urto-s0{animation:urto0 .26s ease-out}.urto-d1,.urto-s1{animation:urto1 .26s ease-out}
+@keyframes urto0{35%{transform:translateX(var(--u))}}@keyframes urto1{35%{transform:translateX(var(--u))}}
+
+/* il menu attaccato alla tessera */
+.menu{position:absolute;left:0;top:0;z-index:6;height:0;transition:transform var(--passo) var(--posa)}
+.fumetto{position:absolute;left:0;right:0;bottom:0;padding:12px;background:var(--crema);color:#1b1a1d;transform-origin:var(--punta) 100%;animation:spunta .24s var(--molla)}
+.menu i{position:absolute;left:-15px;top:-16px;width:30px;height:30px;background:var(--crema);transition:transform var(--passo) var(--posa);animation:sciogli .12s}
+.home .menu button{position:relative;display:block;width:100%;padding:11px 20px;text-align:left;font-size:31px;line-height:38px;transition:background-color .12s,color .12s,opacity .12s}
+.menu .su{background:#dd3b20;color:#fff1da}
+.menu .spento{opacity:.35}
+.menu .su.spento{opacity:1;background:#cdbfa6;color:#6b6253}
+@keyframes spunta{from{opacity:0;transform:translateY(16px) scale(.86)}}
+.menu.via{opacity:0;transition:opacity .14s}
+.col-menu .film-t:not(.su),.col-menu .app-t:not(.su)>div{opacity:.4}
+.film-t,.riga h2{transition:opacity var(--svelto)}
+.col-menu .riga.app.attiva h2{opacity:0}
+
+/* l'apertura: la tessera si allarga e diventa lo schermo */
+.apertura{position:absolute;left:0;top:0;z-index:8;width:1920px;height:1080px;overflow:hidden;transition:opacity .3s}
+.apertura.via{opacity:0}
+.campo{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;animation:allarga .42s cubic-bezier(.6,0,.15,1)}
+.campo div{position:absolute;left:0;top:0;width:1920px;height:1080px;background:center/cover}
+@keyframes allarga{from{transform:var(--da)}}
+.segno{position:absolute;left:830px;top:410px;animation:segno .32s .2s var(--molla) backwards}
+@keyframes segno{from{opacity:0;transform:scale(.4)}}
+.esce .cornice{opacity:0}
+@media(prefers-reduced-motion:reduce){.home *{animation:none!important;transition:none!important}}
